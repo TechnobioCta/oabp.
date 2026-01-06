@@ -25,7 +25,7 @@ body {
 }
 h1 {
     font-size: 18px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 h2 {
     font-size: 14px;
@@ -64,6 +64,11 @@ button {
     color: #022c22;
     font-weight: bold;
     margin-top: 14px;
+    cursor: pointer;
+}
+button.secundario {
+    background: #38bdf8;
+    color: #042f2e;
 }
 </style>
 </head>
@@ -77,6 +82,7 @@ button {
 let indice = 0;
 let pontos = 0;
 let erros = [];
+let respondida = false;
 
 const questoes = [
 
@@ -153,6 +159,7 @@ explicacao: "Na teoria tripartida, o crime é fato típico, ilícito e culpável
 ];
 
 function renderizar() {
+    respondida = false;
     const card = document.getElementById("card");
 
     if (indice >= questoes.length) {
@@ -196,6 +203,9 @@ function renderizar() {
 }
 
 function responder(letra) {
+    if (respondida) return;
+    respondida = true;
+
     const q = questoes[indice];
     const fb = document.getElementById("feedback");
 
@@ -222,13 +232,16 @@ function responder(letra) {
         });
     }
 
-    setTimeout(() => {
-        indice++;
-        renderizar();
-    }, 1400);
+    fb.innerHTML += `<button class="secundario" onclick="proxima()">Próxima questão</button>`;
+}
+
+function proxima() {
+    indice++;
+    renderizar();
 }
 
 renderizar();
 </script>
 </body>
 </html>
+
